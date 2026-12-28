@@ -7,6 +7,8 @@ s = open('index.html', encoding='utf-8').read()
 
 T = [  # English, Italian (longer texts first)
  ("Daniele D'Anna | Photography and Drone Videos from Calabria", "Daniele D'Anna | Fotografie e video con drone dalla Calabria"),
+ ("Daniele D'Anna | Personal Website", "Daniele D'Anna | Sito personale"),
+ ("Daniele D'Anna logo", "Logo di Daniele D'Anna"),
  ("Photos and drone videos by Daniele D'Anna from Calabria, in the south of Italy: Stromboli sunsets, Tropea, Capo Vaticano, Tonnara di Palmi, Reggio Calabria.", "Foto e video con drone di Daniele D'Anna dalla Calabria: tramonti su Stromboli, Tropea, Capo Vaticano, Tonnara di Palmi, Reggio Calabria."),
  ("Photos and drone videos from the south of Italy.", "Foto e video con drone dal sud Italia."),
  ("Photos by Daniele D'Anna", "Foto di Daniele D'Anna"),

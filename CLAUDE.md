@@ -16,3 +16,4 @@ Daniele asks for changes in Italian. The home page is always English; Italian li
 - `photos.html`, `video.html`, `about.html`, `contact.html` only redirect the old addresses.
 - The repository is public: no private data, no original files.
 - Check at 360, 393, 820, 1280, 1440 and 1920 px wide before pushing.
+- Link preview (WhatsApp etc.): black logo on white, `img/share-logo.png` (1200x630, logo inside the central square), `og:title` "Daniele D'Anna | Personal Website". The page `<title>` is different on purpose, for search engines. If the image changes, give it a new file name because apps cache it.
