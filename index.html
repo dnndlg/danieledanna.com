@@ -8,6 +8,9 @@
 <meta name="author" content="Daniele D'Anna">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://www.danieledanna.com/">
+<link rel="alternate" hreflang="en" href="https://www.danieledanna.com/">
+<link rel="alternate" hreflang="it" href="https://www.danieledanna.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://www.danieledanna.com/">
 <meta property="og:title" content="Daniele D'Anna | Photography and Drone Videos from Calabria">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.danieledanna.com/">
@@ -109,7 +112,7 @@
      "@type": "ImageObject",
      "contentUrl": "https://www.danieledanna.com/img/candle.jpg",
      "thumbnailUrl": "https://www.danieledanna.com/img/candle-s.jpg",
-     "name": "Rows of red candles",
+     "name": "Rows of red lanterns",
      "creator": {
       "@id": "https://www.danieledanna.com/#daniele"
      },
@@ -338,10 +341,16 @@ header .home img{height:36px;width:auto}header .b,header.on .w{display:none}head
 nav{display:flex;gap:clamp(2px,1.6vw,22px)}
 nav a{display:flex;align-items:center;height:44px;padding:0 8px;text-decoration:none;font-size:clamp(1.0625rem,1rem + .2vw,1.25rem)}
 nav a span{border-bottom:1px solid transparent}nav a:hover span,nav a[aria-current] span{border-color:currentColor}
+nav{margin-left:auto}
+#lang{display:flex;align-items:center;height:44px;margin-left:clamp(4px,1.6vw,22px);text-decoration:none;font-size:clamp(1.0625rem,1rem + .2vw,1.25rem)}
+#lang::before{content:"";width:1px;height:18px;background:currentColor;opacity:.6;margin-right:clamp(8px,1.4vw,18px)}
+#lang:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+@media(max-width:480px){nav{gap:0}nav a{padding:0 5px}}
 </style>
 <header id="bar">
 <a class="home" href="#home" aria-label="Home"><img class="w" src="img/logo-white.png" alt=""><img class="b" src="img/logo-black.png" alt=""></a>
 <nav aria-label="Main"><a href="#photos"><span>Photos</span></a><a href="#video"><span>Video</span></a><a href="#about"><span>About</span></a><a href="#contact"><span>Contact</span></a></nav>
+<a id="lang" href="it/" hreflang="it" lang="it" aria-label="Versione italiana">Ita</a>
 </header>
 
 <style>
@@ -378,7 +387,7 @@ h1{font-weight:400;font-size:var(--title);line-height:1.05;margin:0}
 <a href="img/bonfire.jpg" style="--r:1" data-g="Night"><img src="img/bonfire-s.jpg" alt="A person in front of a bonfire" loading="lazy"></a>
 <a href="img/stromboli.jpg" style="--r:2" data-g="Sea"><img src="img/stromboli-s.jpg" alt="Sunset behind the Stromboli volcano" loading="lazy"></a>
 <a href="img/arcomagno.jpg" style="--r:0.666" data-g="Sea"><img src="img/arcomagno-s.jpg" alt="Sunset through the Arcomagno rock arch in Calabria" loading="lazy"></a>
-<a href="img/candle.jpg" style="--r:2" data-g="Night"><img src="img/candle-s.jpg" alt="Rows of red candles" loading="lazy"></a>
+<a href="img/candle.jpg" style="--r:2" data-g="Night"><img src="img/candle-s.jpg" alt="Rows of red lanterns" loading="lazy"></a>
 <a href="img/portrait-1.jpg" style="--r:0.8" data-g="People"><img src="img/portrait-1-s.jpg" alt="Black and white portrait" loading="lazy"></a>
 <a href="img/thunder.jpg" style="--r:0.5" data-g="Night"><img src="img/thunder-s.jpg" alt="Lightning in the night sky" loading="lazy"></a>
 <a href="img/croce.jpg" style="--r:1.5" data-g="Details"><img src="img/croce-s.jpg" alt="Metal cross against the light" loading="lazy"></a>
@@ -485,7 +494,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:16p
 {
 
 const $=i=>document.getElementById(i),pics=[...$('wall').querySelectorAll('a')].map(el=>({el,r:+el.style.getPropertyValue('--r'),g:el.dataset.g,src:el.getAttribute('href'),alt:el.firstElementChild.alt}));let shown=pics,at=0;
-$('tabs').innerHTML=['All','Sea','Night','People','Details'].map((g,i)=>`<button aria-pressed="${!i}" data-t="${g}"><span>${g}</span></button>`).join('');
+$('tabs').innerHTML=[['All','All'],['Sea','Sea'],['Night','Night'],['People','People'],['Details','Details']].map(([g,label],i)=>`<button aria-pressed="${!i}" data-t="${g}"><span>${label}</span></button>`).join('');
 // Full rows of similar height: tries every way to break the photos into rows and keeps the most even one.
 let wide=0;const lay=()=>{const wall=$('wall'),cs=getComputedStyle(wall),W=wide=Math.floor(wall.getBoundingClientRect().width),gap=parseFloat(cs.columnGap)||4,goal=W<600?W*.44:Math.min(W*.25,430);
  const row=set=>{const n=set.length,best=[0],cut=[0],H=(i,j)=>{let r=0;for(let k=i;k<j;k++)r+=set[k].r;return(W-gap*(j-i-1))/r};
@@ -515,6 +524,8 @@ $('vids').onclick=e=>{const a=e.target.closest('a[data-v]');if(!a||e.metaKey||e.
  $('screen').replaceChildren(f);$('ext').href=a.href;$('tv').showModal();document.documentElement.style.overflow='hidden'};
 $('off').onclick=()=>$('tv').close();$('tv').onclose=()=>{$('screen').replaceChildren();document.documentElement.style.overflow=''};
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
+// The language link opens the other version at the same section
+$('lang').onclick=()=>{const c=document.querySelector('nav a[aria-current]');$('lang').hash=c?c.hash:''};
 const mark=()=>{$('bar').classList.toggle('on',scrollY>innerHeight-90);let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});
  if(scrollY+innerHeight>document.documentElement.scrollHeight-60)c=links.length-1;links.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();

@@ -1,7 +1,9 @@
 # danieledanna.com
 
-Static one-page site served by GitHub Pages from the root of `main`. Everything is in `index.html`; no build step.
-Daniele asks for changes in Italian; the site text is in English.
+Static one-page site served by GitHub Pages from the root of `main`. The content is in `index.html`.
+Daniele asks for changes in Italian. The home page is always English; Italian lives in `it/` and opens only from the Ita button (no automatic language redirect).
+
+- Edit only `index.html`. Then add the Italian text to `tools/make-it.py` and run `python3 tools/make-it.py`: it rebuilds `it/index.html` and stops if a translation is missing. Never edit `it/index.html` by hand.
 
 - Style to keep: Futura Light, handwritten logo, white pages, black video section.
 - Sizes: all set once in the `:root` block (`--text`, `--title`, `--side`, `--bar`). Don't add fixed sizes per device.
