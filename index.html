@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniele D'Anna</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Daniele D'Anna's personal website: photos and videos from the south of Italy.">
+<meta property="og:title" content="Daniele D'Anna">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.danieledanna.com/">
+<meta property="og:description" content="Photos and videos from the south of Italy.">
+<meta property="og:image" content="https://www.danieledanna.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="futuralight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Futura Light";src:url(futuralight.woff2) format("woff2");font-display:swap}
+/* Every size on the site is set here */
+:root{color-scheme:light;--ink:#111;--soft:#404040;--line:#ddd;
+--text:clamp(1.0625rem,.98rem + .4vw,1.375rem);--title:clamp(2rem,1.6rem + 1.8vw,3.25rem);
+--side:clamp(16px,4vw,56px);--gap:clamp(4px,.5vw,8px);--bar:64px;--wide:1320px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:#fff;color:var(--ink);font:var(--text)/1.55 "Futura Light","Futura","Jost","Century Gothic",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+a{color:inherit}img,video{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h2{font-weight:400;font-size:var(--title);line-height:1.1;margin:0 0 .6em}
+section{padding:clamp(56px,8vw,110px) var(--side)}
+.in{max-width:var(--wide);margin:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);padding:0 var(--side);display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .25s,color .25s}
+header.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header .home{width:44px;height:44px;display:grid;place-items:center;margin-left:-6px}
+header .home img{height:36px;width:auto}header .b,header.on .w{display:none}header.on .b{display:block}
+nav{display:flex;gap:clamp(2px,1.6vw,22px)}
+nav a{display:flex;align-items:center;height:44px;padding:0 8px;text-decoration:none;font-size:clamp(1.0625rem,1rem + .2vw,1.25rem)}
+nav a span{border-bottom:1px solid transparent}nav a:hover span,nav a[aria-current] span{border-color:currentColor}
+</style>
+<header id="bar">
+<a class="home" href="#home" aria-label="Home"><img class="w" src="img/logo-white.png" alt=""><img class="b" src="img/logo-black.png" alt=""></a>
+<nav aria-label="Main"><a href="#photos"><span>Photos</span></a><a href="#video"><span>Video</span></a><a href="#about"><span>About</span></a><a href="#contact"><span>Contact</span></a></nav>
+</header>
+
+<style>
+#home{position:relative;height:100vh;height:100svh;min-height:440px;padding:0;color:#fff;background:#8a4a3c}
+#home>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#home::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0003 26%,#0000 48%,#0000 66%,#000a)}
+#home .hi{position:absolute;z-index:1;left:var(--side);right:var(--side);bottom:clamp(24px,5vh,56px);display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#home .big{position:absolute;z-index:1;left:50%;top:15%;transform:translateX(-50%);height:min(27vh,240px);width:auto}
+h1{font-weight:400;font-size:var(--title);line-height:1.05;margin:0}
+.go{display:flex;gap:12px}.go a{display:flex;align-items:center;justify-content:center;height:48px;min-width:112px;padding:0 24px;border:1px solid #fff;text-decoration:none}
+.go a:hover{background:#fff;color:#111}
+</style>
+<section id="home">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/stromboli-sq.jpg"><img src="img/stromboli.jpg" alt="The sun setting behind the Stromboli volcano, seen across the sea"></picture>
+<img class="big" src="img/logo-white.png" alt="">
+<div class="hi"><h1>Daniele D’Anna</h1><div class="go"><a href="#photos">Photos</a><a href="#video">Video</a></div></div>
+</section>
+
+<style>
+#photos{padding-inline:var(--gap)}#photos .top{padding:0 calc(var(--side) - var(--gap));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;margin-bottom:24px}
+#photos h2{margin:0}
+#tabs{display:flex;flex-wrap:wrap;margin:0 -10px}#tabs button{height:44px;padding:0 10px}#tabs span{border-bottom:1px solid transparent}#tabs [aria-pressed=true] span{border-color:currentColor}
+#wall{display:flex;flex-wrap:wrap;gap:var(--gap)}
+#wall button[hidden]{display:none}#wall button{padding:0;flex:none;width:var(--w,100%);aspect-ratio:var(--r);overflow:hidden;background:#eee}
+#wall img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+@media(hover:hover){#wall button:hover img{transform:scale(1.03)}}
+#wall p{flex:1 0 100%;margin:0;padding:clamp(28px,5vw,64px) 24px;text-align:center;font-size:clamp(1.25rem,1.05rem + 1vw,2rem);line-height:1.35;text-wrap:balance}
+#wall.f p{display:none}
+</style>
+<section id="photos">
+<div class="top"><h2>Photos</h2><div id="tabs" role="group" aria-label="Filter photos"></div></div>
+<div id="wall"></div>
+</section>
+
+<style>
+#video{background:#111;color:#fff}
+#video video{width:100%;max-height:78vh;aspect-ratio:16/9;background:#000}
+#video h3{font-weight:400;font-size:var(--text);line-height:1.3;margin:12px 0 0}
+#vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(12px,2vw,28px);margin-top:clamp(32px,4vw,56px)}
+#vids a{text-decoration:none}#vids small{display:block;font-size:1rem;color:#bbb}
+.th{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}.th img{width:100%;height:100%;object-fit:cover}
+.th svg{position:absolute;left:8px;bottom:8px;width:clamp(28px,3vw,40px);height:auto}
+.all{display:grid;place-items:center;aspect-ratio:16/9;border:1px solid #777;text-align:center;padding:8px}.all:hover{background:#fff;color:#111}
+@media(max-width:700px){#vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="video"><div class="in">
+<h2>Video</h2>
+<video controls playsinline preload="none" poster="img/v-grotticelle.jpg" src="video/grotticelle.mp4"></video>
+<h3>Capo Vaticano - Grotticelle</h3>
+<div id="vids"></div>
+</div></section>
+
+<style>
+#about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+#about img{width:100%;aspect-ratio:1;object-fit:cover}
+#about p{margin:0 0 1em;color:var(--soft);max-width:34em}
+@media(max-width:760px){#about .in{grid-template-columns:minmax(0,1fr)}#about img{aspect-ratio:4/3}}
+</style>
+<section id="about"><div class="in">
+<img src="img/cover.jpg" alt="Black and white portrait" loading="lazy">
+<div><h2>About</h2>
+<p>I’m just a 37-year-old boy from the south of Italy, passionate about all the lights coming through some sort of lens. I married my Princess in September 2024 and I will never forget those moments.</p>
+<p>I’m always trying to do my best in whatever I do, and that’s why I decided to live my life with her :) I feel lucky to have had my mom, dad, sister, and my Princess in my life, and I’m really curious about what’s coming next.</p>
+<p>Do you know?</p></div>
+</div></section>
+
+<style>
+#contact{border-top:1px solid var(--line);text-align:center}
+#contact h2{margin-bottom:.4em}
+#contact .m{font-size:clamp(1.25rem,1rem + 1.6vw,2.25rem);text-underline-offset:.2em;text-decoration-thickness:1px}
+.yt{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:28px;text-decoration:none}.yt svg{width:40px;height:28px}
+footer{display:flex;justify-content:space-between;align-items:center;padding:16px var(--side) 24px;font-size:1rem}footer a{display:flex;align-items:center;min-height:44px}
+</style>
+<section id="contact">
+<h2>Contact me at</h2>
+<a class="m" href="mailto:daniele.danna@me.com">daniele.danna@me.com</a><br>
+<a class="yt" href="https://www.youtube.com/@dnndlg" target="_blank" rel="noopener"><svg viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7"/><path d="M16 8v12l11-6z" fill="#fff"/></svg>Follow on YouTube</a>
+</section>
+<footer><span>Daniele D’Anna</span><a href="#home">To the top</a></footer>
+
+<style>
+#box{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;overflow:hidden}
+#reel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#reel::-webkit-scrollbar{display:none}
+#reel div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:60px 0}
+#reel img{max-width:100%;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px)}
+#box>button{position:absolute;width:52px;height:52px;display:grid;place-items:center}#box svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.5}
+#x{top:4px;right:4px}#prev,#next{bottom:4px}#prev{left:calc(50% - 100px)}#next{right:calc(50% - 100px)}
+#n{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);line-height:52px;font-size:1.0625rem}
+</style>
+<dialog id="box" aria-label="Photo viewer"><div id="reel"></div>
+<button id="x" aria-label="Close"><svg viewBox="0 0 26 26"><path d="M4 4l18 18M22 4L4 22"/></svg></button>
+<button id="prev" aria-label="Previous photo"><svg viewBox="0 0 26 26"><path d="M17 3L7 13l10 10"/></svg></button><span id="n"></span>
+<button id="next" aria-label="Next photo"><svg viewBox="0 0 26 26"><path d="M9 3l10 10L9 23"/></svg></button></dialog>
+
+<style>
+#tv{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+#tv[open]{display:grid;place-items:center}
+#tv iframe{border:0;width:min(100vw,(100vh - 130px)*16/9);aspect-ratio:16/9}
+#tv a{position:absolute;bottom:4px;line-height:52px;font-size:1.0625rem}
+#tv button{position:absolute;top:4px;right:4px;width:52px;height:52px;display:grid;place-items:center}
+</style>
+<dialog id="tv" aria-label="Video player"><div id="screen"></div><a id="ext" target="_blank" rel="noopener">Watch on YouTube</a>
+<button id="off" aria-label="Close"><svg width="26" height="26" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 26 26"><path d="M4 4l18 18M22 4L4 22"/></svg></button></dialog>
+
+<script>
+{
+// PHOTOS: file name in img/, width/height ratio, group, description. A {q} entry is a sentence between photos.
+const photos=[
+['bonfire',1,'Night','A person in front of a bonfire'],['stromboli',2,'Sea','Sunset behind Stromboli'],['arcomagno',.666,'Sea','Sunset through the rock arch of Arcomagno'],
+['candle',2,'Night','Rows of red candles'],['portrait-1',.8,'People','Black and white portrait'],['thunder',.5,'Night','Lightning in the night sky'],['croce',1.5,'Details','Metal cross against the light'],['sailboats',1.333,'Sea','Sailboats in a bay after sunset'],
+{q:'We take photos as a return ticket to a moment otherwise gone'},
+['tropea',2,'Sea','Hands taking a photo of the sunset'],['foglia',.5625,'Details','Frosted leaf'],['portrait-3',1,'People','Black and white portrait'],['dusk',1.5,'Sea','Sunset through the leaves, with a volcano on the horizon'],
+['oceanografic',1.5,'Details','Branches of a glass and steel dome'],['foliage',2,'Details','Autumn leaves on the ground'],['altalena',.667,'Details','Swing chains against the clouds'],
+['ulivarella',2,'Sea','Rocks and blue sea at Ulivarella beach'],['fire',2,'Night','Flames in the dark'],['portrait-2',1,'People','Woman with a hat and sunglasses'],
+{q:'Photography is putting on the same line of sight head, eye and heart'},
+['basketball',2,'People','A basketball shot against the blue sky'],['marinella',1,'Sea','Sunset on the sea between two bars'],['lights',1.5,'Night','Couples by a railing with string lights, facing the sea'],['tegole',2,'Details','Old roof tiles'],['vulcano',4,'Sea','Red sky over a volcano on the horizon']];
+// VIDEOS: YouTube id, cover image, title, place
+const videos=[['u2y9kuJk4Vc','santatrada','Pilone di Santa Trada',''],['QSOdhr5oqc0','fireworks','Fireworks','Capo Vaticano'],['Gz0D-fqTwTI','tonnara','Tonnara di Palmi',''],['JyT5AF75_K4','birds','Chasing Birds','Capo Vaticano'],['KDKKoi07I6Y','reggio','Reggio Calabria','Lungomare']];
+
+const $=i=>document.getElementById(i),pics=photos.filter(p=>!p.q);let shown=pics,at=0;
+$('wall').innerHTML=photos.map(p=>p.q?`<p>${p.q}</p>`:`<button style="--r:${p[1]}" data-n="${p[0]}" data-g="${p[2]}" aria-label="Open: ${p[3]}"><img src="img/${p[0]}-s.jpg" alt="${p[3]}" loading="lazy"></button>`).join('');
+$('tabs').innerHTML=['All','Sea','Night','People','Details'].map((g,i)=>`<button aria-pressed="${!i}" data-t="${g}"><span>${g}</span></button>`).join('');
+$('vids').innerHTML=videos.map(v=>`<a data-v="${v[0]}" data-t="${v[2]}" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="th"><img src="img/v-${v[1]}.jpg" alt="" loading="lazy"><svg viewBox="0 0 40 28" aria-hidden="true"><rect width="40" height="28" rx="7" fill="#fff"/><path d="M16 8v12l11-6z" fill="#111"/></svg></span><h3>${v[2]}</h3><small>${v[3]}</small></a>`).join('')+'<a class="all" href="https://www.youtube.com/@dnndlg" target="_blank" rel="noopener">More on YouTube</a>';
+// Full rows of similar height: tries every way to break the photos into rows and keeps the most even one.
+let wide=0;const lay=()=>{const wall=$('wall'),cs=getComputedStyle(wall),W=wide=Math.floor(wall.getBoundingClientRect().width),gap=parseFloat(cs.columnGap)||4,goal=W<600?W*.44:Math.min(W*.25,430);
+ const row=set=>{const n=set.length,best=[0],cut=[0],H=(i,j)=>{let r=0;for(let k=i;k<j;k++)r+=set[k][1];return(W-gap*(j-i-1))/r};
+  for(let j=1;j<=n;j++){best[j]=1/0;for(let i=Math.max(0,j-6);i<j;i++){const c=best[i]+Math.log(H(i,j)/goal)**2;if(c<best[j]){best[j]=c;cut[j]=i}}}
+  for(let j=n;j>0;j=cut[j])for(let k=cut[j];k<j;k++)wall.querySelector(`[data-n="${set[k][0]}"]`).style.setProperty('--w',Math.floor(H(cut[j],j)*set[k][1]*100)/100-.02+'px')};
+ if(shown.length<pics.length)return row(shown);
+ let set=[];for(const p of photos)if(p.q){row(set);set=[]}else set.push(p);row(set)};
+lay();const seen=new ResizeObserver(()=>{if(Math.floor($('wall').getBoundingClientRect().width)!==wide)lay()});seen.observe($('wall'));
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.t;
+ for(const t of $('tabs').children)t.setAttribute('aria-pressed',t===b);
+ $('wall').classList.toggle('f',g!=='All');shown=pics.filter(p=>g==='All'||p[2]===g);
+ for(const t of $('wall').querySelectorAll('button'))t.hidden=g!=='All'&&t.dataset.g!==g;lay()};
+const reel=$('reel'),count=()=>{$('n').textContent=`${at+1} / ${shown.length}`;$('prev').style.visibility=at?'':'hidden';$('next').style.visibility=at<shown.length-1?'':'hidden'};
+const to=(i,s)=>{at=Math.max(0,Math.min(shown.length-1,i));reel.scrollTo({left:at*reel.clientWidth,behavior:s||(matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth')});count()};
+$('wall').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ reel.innerHTML=shown.map(p=>`<div><img src="img/${p[0]}.jpg" alt="${p[3]}" loading="lazy"></div>`).join('');
+ $('box').showModal();document.documentElement.style.overflow='hidden';to(shown.findIndex(p=>p[0]===b.dataset.n),'instant')};
+reel.onscroll=()=>{const i=Math.round(reel.scrollLeft/reel.clientWidth);if(Math.abs(reel.scrollLeft-i*reel.clientWidth)<4&&i!==at){at=i;count()}};
+reel.onclick=e=>{if(e.target.tagName!=='IMG')$('box').close()};
+$('x').onclick=()=>$('box').close();$('prev').onclick=()=>to(at-1);$('next').onclick=()=>to(at+1);
+$('box').onclose=()=>{document.documentElement.style.overflow=''};
+$('box').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();to(at+(e.key==='ArrowRight'?1:-1))}};
+addEventListener('resize',()=>{if($('box').open)to(at,'instant')});
+// Videos play on the page; with a modifier key the link opens YouTube as usual
+$('vids').onclick=e=>{const a=e.target.closest('a[data-v]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+ const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&playsinline=1&rel=0`;f.title=a.dataset.t;f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ $('screen').replaceChildren(f);$('ext').href=a.href;$('tv').showModal();document.documentElement.style.overflow='hidden'};
+$('off').onclick=()=>$('tv').close();$('tv').onclose=()=>{$('screen').replaceChildren();document.documentElement.style.overflow=''};
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
+const mark=()=>{$('bar').classList.toggle('on',scrollY>innerHeight-90);let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});
+ if(scrollY+innerHeight>document.documentElement.scrollHeight-60)c=links.length-1;links.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+}
+</script>
+</body>
+</html>
