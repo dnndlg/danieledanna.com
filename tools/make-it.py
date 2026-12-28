@@ -16,8 +16,8 @@ T = [  # English, Italian (longer texts first)
  ("I’m always trying to do my best in whatever I do, and that’s why I decided to live my life with her :) I feel lucky to have had my mom, dad, sister, and my Princess in my life, and I’m really curious about what’s coming next.",
   "Cerco sempre di dare il meglio in tutto quello che faccio, ed è per questo che ho deciso di vivere la mia vita con lei :) Mi sento fortunato ad aver avuto nella mia vita mamma, papà, mia sorella e la mia Principessa, e sono davvero curioso di scoprire cosa verrà dopo."),
  ("<p>Do you know?</p>", "<p>Tu lo sai?</p>"),
- ("We take photos as a return ticket to a moment otherwise gone", "Scattiamo foto come un biglietto di ritorno per un momento altrimenti perduto"),
- ("Photography is putting on the same line of sight head, eye and heart", "Fotografare è mettere sulla stessa linea di mira la testa, l’occhio e il cuore"),
+ ("We take photos as a return ticket to a moment otherwise gone", "La fotografia è un biglietto di ritorno per un momento altrimenti perduto"),
+ ("Photography is putting on the same line of sight head, eye and heart", "Fotografare è porre sulla stessa linea di mira la mente, gli occhi e il cuore"),
  ("The sun setting behind the Stromboli volcano, seen across the sea", "Il sole che tramonta dietro il vulcano Stromboli, oltre il mare"),
  # photo descriptions
  ("A person in front of a bonfire", "Una persona davanti a un falò"),
