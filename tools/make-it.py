@@ -65,6 +65,7 @@ for en, it in T:
     if en not in s: missing.append(en)
     s = s.replace(en, it)
 s = re.sub(r'((?:src|href|srcset|poster)=")img/', r'\1../img/', s)
+s = s.replace(', img/', ', ../img/')  # second file of a srcset
 # photo descriptions left in English
 known = {it for _, it in T} | {''}
 left = [a for a in re.findall(r'alt="([^"$]*)"', s) if a not in known and not a.startswith('Copertina')]
