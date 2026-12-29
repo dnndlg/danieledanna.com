@@ -18,3 +18,4 @@ Daniele asks for changes in Italian. The home page is always English; Italian li
 - Check at 360, 393, 820, 1280, 1440 and 1920 px wide before pushing.
 - Link preview (WhatsApp etc.): black logo on white, `img/share-logo.png` (1200x630, logo inside the central square), `og:title` "Daniele D'Anna | Personal Website". The page `<title>` is different on purpose, for search engines. If the image changes, give it a new file name because apps cache it.
 - Home photo: `img/home-1920.jpg`, `home-2880.jpg` (landscape) and `home-square.jpg` (portrait screens), enlarged with AI from the 1372 px original. The gallery keeps `stromboli.jpg`.
+- Image rights: `license.html` and `it/license.html` (written by hand, all rights reserved). Every photo in the JSON-LD block needs `copyrightNotice`, `license` and `acquireLicensePage`, as Google Search Console asks.

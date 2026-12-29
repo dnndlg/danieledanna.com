@@ -54,6 +54,7 @@ T = [  # English, Italian (longer texts first)
  ('aria-label="Main"', 'aria-label="Menu principale"'), ('aria-label="Filter photos"', 'aria-label="Filtra le foto"'), ('aria-label="Photo viewer"', 'aria-label="Foto a tutto schermo"'),
  ('aria-label="Video player"', 'aria-label="Lettore video"'), ('aria-label="Close"', 'aria-label="Chiudi"'), ('aria-label="Previous photo"', 'aria-label="Foto precedente"'), ('aria-label="Next photo"', 'aria-label="Foto successiva"'),
  # language, addresses, files
+ ('<a href="license.html">Image rights</a>', '<a href="license.html">Diritti sulle immagini</a>'), (f'"{U}license.html"', f'"{U}it/license.html"'),
  ('<a id="lang" href="it/" hreflang="it" lang="it" aria-label="Versione italiana">Ita</a>', '<a id="lang" href="../" hreflang="en" lang="en" aria-label="English version">Eng</a>'),
  ('<html lang="en">', '<html lang="it">'), ('content="en_US"', 'content="it_IT"'), ('"inLanguage": "en"', '"inLanguage": "it"'),
  (f'<link rel="canonical" href="{U}">', f'<link rel="canonical" href="{U}it/">'), (f'og:url" content="{U}"', f'og:url" content="{U}it/"'),
